@@ -34,6 +34,10 @@ def discover(paths):
 
 def audit_path(path):
     # Audit one file and return its findings, raising ValueError on a bad file.
+    if not isinstance(path, str):
+        raise ValueError("Path must be a string")
+    if not path.strip():
+        raise ValueError("Path cannot be empty")
     document = load_config(path)
     servers = extract_servers(document)
     return sort_findings(audit_servers(servers, {"path": path}))
