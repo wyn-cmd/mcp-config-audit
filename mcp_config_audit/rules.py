@@ -240,6 +240,8 @@ RULES = (
 
 
 def audit_servers(servers, context=None):
+    if not isinstance(servers, dict):
+        raise ValueError("servers must be a dictionary")
     # Run every rule over every server and return the findings, worst first.
     context = context or {}
     findings = []
