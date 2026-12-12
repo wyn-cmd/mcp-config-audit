@@ -38,6 +38,8 @@ def audit_path(path):
         raise ValueError("Path must be a string")
     if not path.strip():
         raise ValueError("Path cannot be empty")
+    if os.path.isdir(path):
+        raise ValueError("not a file: %s" % path)
     document = load_config(path)
     servers = extract_servers(document)
     return sort_findings(audit_servers(servers, {"path": path}))
