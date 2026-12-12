@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 
-from mcp_config_audit.cli import discover, main
+from mcp_config_audit.cli import audit_path, discover, main
 
 RISKY = {
     "mcpServers": {
@@ -116,6 +116,15 @@ class CliTests(unittest.TestCase):
         found = discover([root])
         self.assertEqual(len(found), 1)
         self.assertIn("project", found[0])
+
+    def test_audit_path_rejects_a_directory(self):
+        directory = tempfile.mkdtemp()
+        try:
+            with self.assertRaises(ValueError) as caught:
+                audit_path(directory)
+            self.assertIn("not a file", str(caught.exception))
+        finally:
+            os.rmdir(directory)
 
     def test_missing_path_exits_two(self):
         buffer = io.StringIO()
