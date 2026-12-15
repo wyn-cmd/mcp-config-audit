@@ -53,6 +53,8 @@ def build_parser():
     parser.add_argument("paths", nargs="*", default=["."], help="config files or directories to scan")
     parser.add_argument("--json", action="store_true", help="print findings as JSON")
     parser.add_argument("--min-severity", choices=sorted(SEVERITY_ORDER, key=SEVERITY_ORDER.get), default="low", help="lowest severity that still fails the run")
+    from . import __version__
+    parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--quiet", action="store_true", help="print nothing unless a finding reaches the threshold")
     return parser
 
